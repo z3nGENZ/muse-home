@@ -1,0 +1,9 @@
+[Unit]
+Description=MUSE HOME tailnet-only proxy socket (Tailscale IP -> localhost frontend)
+
+[Socket]
+ListenStream=100.73.48.11:3701
+NoDelay=true
+
+[Install]
+WantedBy=sockets.target

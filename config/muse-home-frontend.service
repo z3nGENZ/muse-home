@@ -1,0 +1,21 @@
+[Unit]
+Description=MUSE HOME frontend (Next.js)
+After=network.target muse-home-backend.service
+Wants=muse-home-backend.service
+
+[Service]
+Type=simple
+User=devh
+Group=devh
+WorkingDirectory=/home/devh/muse-home/frontend
+ExecStart=/usr/bin/npm run start
+Restart=on-failure
+RestartSec=3
+Environment=NODE_ENV=production
+StandardOutput=append:/home/devh/muse-home/logs/frontend.log
+StandardError=append:/home/devh/muse-home/logs/frontend.log
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

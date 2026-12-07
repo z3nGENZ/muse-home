@@ -1,0 +1,29 @@
+# MUSE HOME — optional containerized deployment.
+# NOTE: The production deployment on this host runs as native systemd services
+# (muse-home-backend / muse-home-frontend) because the dashboard needs host
+# metrics, the host Docker CLI and journal access. This compose file is kept
+# for portability/testing and binds to localhost only.
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    environment:
+      - MUSE_HOME_USER=deva
+    volumes:
+      - ../config:/app/config
+      - ../logs:/app/logs
+      - ../admin:/app/admin:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "127.0.0.1:8701:8701"
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:3701:3701"
+    restart: unless-stopped
+    depends_on:
+      - backend

@@ -1,0 +1,22 @@
+[Unit]
+Description=MUSE HOME backend (FastAPI)
+After=network.target docker.service tailscaled.service
+Wants=docker.service
+
+[Service]
+Type=simple
+User=devh
+Group=devh
+WorkingDirectory=/home/devh/muse-home/backend
+ExecStart=/home/devh/muse-home/backend/.venv/bin/uvicorn main:app --host 127.0.0.1 --port 8701
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+StandardOutput=append:/home/devh/muse-home/logs/backend.log
+StandardError=append:/home/devh/muse-home/logs/backend.log
+NoNewPrivileges=true
+# PrivateTmp stays OFF: the backend must see the user's tmux sockets in /tmp
+# to serve the Live Shell view.
+
+[Install]
+WantedBy=multi-user.target

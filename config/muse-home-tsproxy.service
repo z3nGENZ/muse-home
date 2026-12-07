@@ -1,0 +1,12 @@
+[Unit]
+Description=MUSE HOME tailnet proxy (systemd-socket-proxyd to 127.0.0.1:3701)
+After=network.target
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd 127.0.0.1:3701
+User=nobody
+Group=nogroup
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
